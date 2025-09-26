@@ -48,15 +48,69 @@ export default function ReportsPage() {
           strengths: ['Problem decomposition', 'Clear communication'],
           weaknesses: ['Edge-case testing', 'Time optimization']
         },
+        communication_skills: {
+          verbal_clarity: 8,
+          articulation: 7,
+          listening_skills: 9,
+          empathy: 8,
+          persuasion: 6,
+          active_listening: 9,
+          overall_communication_score: 8
+        },
         stages: {
-          coding: {
+          coding_round: {
             score: 8,
             criteria: {
-              correctness: 8,
-              style: 7,
-              testing: 6
+              problem_solving: 8,
+              code_correctness: 9,
+              optimization: 7,
+              readability: 8,
+              edge_case_handling: 7,
+              explanation: 8
             },
-            notes: 'Candidate solved the main problem and provided readable code, but missed some corner cases.'
+            artifacts: {
+              question: "Two Sum Problem - Find two numbers in an array that add up to a target sum",
+              code: "function twoSum(nums, target) {\n  const map = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const complement = target - nums[i];\n    if (map.has(complement)) {\n      return [map.get(complement), i];\n    }\n    map.set(nums[i], i);\n  }\n  return [];\n}",
+              explanation: "Used a hash map to store indices and their complements for O(n) time complexity.",
+              test_results: { passed: 15, failed: 2, total: 17 }
+            },
+            notes: "Solved the problem efficiently with clean, readable code. Handled most edge cases but missed a few boundary conditions."
+          },
+          coding_round_2: {
+            score: 7,
+            criteria: {
+              problem_solving: 7,
+              code_correctness: 8,
+              optimization: 6,
+              readability: 7,
+              edge_case_handling: 6,
+              explanation: 7
+            },
+            artifacts: {
+              question: "Valid Parentheses - Check if a string of parentheses is valid",
+              code: "function isValid(s) {\n  const stack = [];\n  const map = {\n    '(': ')',\n    '[': ']',\n    '{': '}'\n  };\n  \n  for (let char of s) {\n    if (map[char]) {\n      stack.push(char);\n    } else {\n      if (stack.length === 0 || map[stack.pop()] !== char) {\n        return false;\n      }\n    }\n  }\n  \n  return stack.length === 0;\n}",
+              explanation: "Used a stack to track opening brackets and validate closing brackets in order.",
+              test_results: { passed: 12, failed: 3, total: 15 }
+            },
+            notes: "Good understanding of stack data structure. Solution works but could be more optimized for edge cases."
+          },
+          coding_round_3: {
+            score: 9,
+            criteria: {
+              problem_solving: 9,
+              code_correctness: 9,
+              optimization: 8,
+              readability: 9,
+              edge_case_handling: 9,
+              explanation: 9
+            },
+            artifacts: {
+              question: "Merge Two Sorted Arrays - Merge two sorted arrays into one sorted array",
+              code: "function mergeSortedArrays(arr1, arr2) {\n  const result = [];\n  let i = 0, j = 0;\n  \n  while (i < arr1.length && j < arr2.length) {\n    if (arr1[i] <= arr2[j]) {\n      result.push(arr1[i++]);\n    } else {\n      result.push(arr2[j++]);\n    }\n  }\n  \n  while (i < arr1.length) result.push(arr1[i++]);\n  while (j < arr2.length) result.push(arr2[j++]);\n  \n  return result;\n}",
+              explanation: "Used two pointers to merge arrays in O(n+m) time while maintaining sorted order.",
+              test_results: { passed: 18, failed: 0, total: 18 }
+            },
+            notes: "Excellent solution with optimal time complexity. Handled all edge cases perfectly and provided clear explanation."
           },
           cs: {
             score: 7,
@@ -103,162 +157,300 @@ export default function ReportsPage() {
   };
 
   const renderScoring = (scoring: any) => (
-    <div className="bg-gray-900 rounded-lg border border-gray-700 p-6">
-      <h3 className="text-2xl font-bold text-blue-400 mb-6">Interview Scoring</h3>
-      
+    <div className="glass-surface rounded-2xl p-8 mb-8">
+      <h3 className="text-3xl font-bold accent-text mb-8">Interview Scoring</h3>
+
       {/* Overall Score */}
-      <div className="bg-gray-800 rounded-lg p-4 mb-6">
-        <div className="flex items-center justify-between mb-4">
-          <h4 className="text-xl font-semibold text-white">Overall Performance</h4>
-          <div className="text-3xl font-bold text-green-400">
+      <div className="glass-surface rounded-2xl p-8 mb-8 card-hover">
+        <div className="flex items-center justify-between mb-6">
+          <h4 className="text-2xl font-semibold accent-text flex items-center">
+            <span className="mr-3">📊</span>
+            Overall Performance
+          </h4>
+          <div className="text-5xl font-bold electric-text">
             {scoring.overall.final_score}/100
           </div>
         </div>
-        <div className="flex items-center space-x-4 mb-4">
-          <span className="text-gray-400">Recommendation:</span>
-          <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-            scoring.overall.recommendation === 'Hire' 
-              ? 'bg-green-600 text-white'
+        <div className="flex items-center space-x-4 mb-8">
+          <span className="muted">Recommendation:</span>
+          <span className={`px-6 py-3 rounded-full text-sm font-medium ${
+            scoring.overall.recommendation === 'Hire'
+              ? 'bg-green-600 text-white shadow-lg shadow-green-600/30'
               : scoring.overall.recommendation === 'No Hire'
-              ? 'bg-red-600 text-white'
-              : 'bg-yellow-600 text-black'
+              ? 'bg-red-600 text-white shadow-lg shadow-red-600/30'
+              : 'bg-yellow-600 text-black shadow-lg shadow-yellow-600/30'
           }`}>
             {scoring.overall.recommendation}
           </span>
         </div>
-        
-        <div className="grid md:grid-cols-2 gap-4">
-          <div>
-            <h5 className="text-sm font-medium text-green-400 mb-2">Strengths</h5>
-            <ul className="space-y-1">
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="bg-green-50 rounded-xl p-6">
+            <h5 className="text-lg font-medium text-green-700 mb-4 flex items-center">
+              <span className="mr-2">✅</span>
+              Strengths
+            </h5>
+            <ul className="space-y-2">
               {scoring.overall.strengths.map((strength: string, index: number) => (
-                <li key={index} className="text-sm text-gray-300">• {strength}</li>
+                <li key={index} className="text-sm text-gray-700">• {strength}</li>
               ))}
             </ul>
           </div>
-          <div>
-            <h5 className="text-sm font-medium text-red-400 mb-2">Areas for Improvement</h5>
-            <ul className="space-y-1">
+          <div className="bg-orange-50 rounded-xl p-6">
+            <h5 className="text-lg font-medium text-orange-700 mb-4 flex items-center">
+              <span className="mr-2">🎯</span>
+              Areas for Improvement
+            </h5>
+            <ul className="space-y-2">
               {scoring.overall.weaknesses.map((weakness: string, index: number) => (
-                <li key={index} className="text-sm text-gray-300">• {weakness}</li>
+                <li key={index} className="text-sm text-gray-700">• {weakness}</li>
               ))}
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Stage-wise Scores */}
-      <div className="grid md:grid-cols-2 gap-4">
-        {Object.entries(scoring.stages).map(([stageName, stageData]: [string, any]) => (
-          <div key={stageName} className="bg-gray-800 rounded-lg p-4">
-            <h5 className="text-lg font-semibold text-blue-400 mb-3 capitalize">
-              {stageName.replace('_', ' ')}
-            </h5>
-            <div className="text-2xl font-bold text-white mb-3">
-              {stageData.score}/10
+      {/* Communication Skills Section */}
+      {scoring.communication_skills && (
+        <div className="glass-surface rounded-2xl p-8 mb-8 card-hover">
+          <div className="flex items-center justify-between mb-8">
+            <h4 className="text-2xl font-semibold accent-text flex items-center">
+              <span className="mr-3">🎯</span>
+              Communication Skills Analysis
+            </h4>
+            <div className="text-3xl font-bold electric-text">
+              {scoring.communication_skills.overall_communication_score}/10
             </div>
-            
-            <div className="space-y-2 mb-4">
-              {Object.entries(stageData.criteria).map(([criterion, score]: [string, any]) => (
-                <div key={criterion} className="flex justify-between items-center">
-                  <span className="text-sm text-gray-400 capitalize">
-                    {criterion.replace('_', ' ')}
-                  </span>
-                  <span className="text-sm text-white">{score}/10</span>
-                </div>
-              ))}
-            </div>
-            
-            <p className="text-xs text-gray-300">{stageData.notes}</p>
           </div>
-        ))}
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Object.entries(scoring.communication_skills).map(([skill, score]: [string, any]) => {
+              if (skill === 'overall_communication_score') return null;
+              return (
+                <div key={skill} className="bg-gradient-to-br from-purple-50 to-cyan-50 rounded-xl p-6 border border-purple-200/50">
+                  <div className="flex justify-between items-center mb-3">
+                    <span className="text-sm font-medium text-purple-700 capitalize">
+                      {skill.replace('_', ' ')}
+                    </span>
+                    <span className="text-lg font-bold text-purple-600">{score}/10</span>
+                  </div>
+                  <div className="w-full bg-purple-100 rounded-full h-3">
+                    <div
+                      className="bg-gradient-to-r from-purple-500 to-cyan-500 h-3 rounded-full transition-all duration-500 shadow-sm"
+                      style={{ width: `${(score / 10) * 100}%` }}
+                    ></div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Stage-wise Scores */}
+      <div className="grid md:grid-cols-2 gap-8">
+        {Object.entries(scoring.stages).map(([stageName, stageData]: [string, any]) => {
+          const getStageIcon = (stage: string) => {
+            switch (stage) {
+              case 'coding': case 'coding_round': return '💻';
+              case 'cs': case 'technical_cs_round': return '🧠';
+              case 'behavioral': case 'behavioral_round': return '👥';
+              case 'greeting': return '👋';
+              case 'resume_discussion': return '📄';
+              case 'wrap_up': return '🎯';
+              default: return '📋';
+            }
+          };
+
+          const getStageColor = (stage: string) => {
+            switch (stage) {
+              case 'coding': case 'coding_round': return 'from-blue-500 to-cyan-500';
+              case 'cs': case 'technical_cs_round': return 'from-purple-500 to-pink-500';
+              case 'behavioral': case 'behavioral_round': return 'from-green-500 to-teal-500';
+              case 'greeting': return 'from-yellow-500 to-orange-500';
+              case 'resume_discussion': return 'from-indigo-500 to-blue-500';
+              case 'wrap_up': return 'from-red-500 to-pink-500';
+              default: return 'from-gray-500 to-gray-600';
+            }
+          };
+
+          return (
+            <div key={stageName} className="glass-surface rounded-2xl p-8 card-hover">
+              <div className="flex items-center justify-between mb-6">
+                <h5 className="text-xl font-semibold text-black flex items-center">
+                  <span className="mr-3 text-2xl">{getStageIcon(stageName)}</span>
+                  {stageName.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                </h5>
+                <div className={`text-3xl font-bold bg-gradient-to-r ${getStageColor(stageName)} bg-clip-text text-transparent`}>
+                  {stageData.score}/10
+                </div>
+              </div>
+
+              <div className="space-y-4 mb-6">
+                {Object.entries(stageData.criteria).map(([criterion, score]: [string, any]) => (
+                  <div key={criterion} className="flex justify-between items-center">
+                    <span className="text-sm muted capitalize">
+                      {criterion.replace('_', ' ')}
+                    </span>
+                    <div className="flex items-center space-x-3">
+                      <div className="w-20 bg-gray-200 rounded-full h-2">
+                        <div
+                          className={`h-2 rounded-full bg-gradient-to-r ${getStageColor(stageName)} transition-all duration-500`}
+                          style={{ width: `${(score / 10) * 100}%` }}
+                        ></div>
+                      </div>
+                      <span className="text-sm text-black font-medium w-8 text-right">{score}/10</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {stageData.artifacts && (
+                <div className="bg-blue-50 rounded-xl p-4 mb-4 border border-blue-200">
+                  <h6 className="text-sm font-medium text-blue-700 mb-3 flex items-center">
+                    <span className="mr-2">💻</span>
+                    Coding Artifact
+                  </h6>
+                  <p className="text-sm text-gray-700 mb-2"><strong>Question:</strong> {stageData.artifacts.question}</p>
+                  <pre className="text-xs text-gray-800 bg-gray-100 p-3 rounded-lg overflow-x-auto mb-2 border">{stageData.artifacts.code}</pre>
+                  <p className="text-sm text-gray-700 mb-2"><strong>Explanation:</strong> {stageData.artifacts.explanation}</p>
+                  <p className="text-sm text-green-600 font-medium">Tests: {stageData.artifacts.test_results.passed}/{stageData.artifacts.test_results.total} passed</p>
+                </div>
+              )}
+
+              {stageData.qna && stageData.qna.length > 0 && (
+                <div className="bg-purple-50 rounded-xl p-4 mb-4 border border-purple-200">
+                  <h6 className="text-sm font-medium text-purple-700 mb-3 flex items-center">
+                    <span className="mr-2">💬</span>
+                    Q&A Sample
+                  </h6>
+                  <p className="text-sm text-gray-700 mb-2"><strong>Q:</strong> {stageData.qna[0].question}</p>
+                  <p className="text-sm text-gray-700 mb-2"><strong>A:</strong> {stageData.qna[0].answer}</p>
+                  <div className="flex space-x-4 text-sm">
+                    <span className="text-blue-600">Accuracy: {stageData.qna[0].evaluation.accuracy}/10</span>
+                    <span className="text-green-600">Depth: {stageData.qna[0].evaluation.depth}/10</span>
+                    <span className="text-orange-600">Clarity: {stageData.qna[0].evaluation.clarity}/10</span>
+                  </div>
+                </div>
+              )}
+
+              <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                <p className="text-sm text-gray-700 italic">{stageData.notes}</p>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 
   const renderRecommendations = (recommendation: any) => (
-    <div className="bg-gray-900 rounded-lg border border-gray-700 p-6">
-      <h3 className="text-2xl font-bold text-blue-400 mb-6">Recommendations & Feedback</h3>
-      
+    <div className="glass-surface rounded-2xl p-8">
+      <h3 className="text-3xl font-bold accent-text mb-8">Recommendations & Feedback</h3>
+
       <div className="space-y-6">
         {recommendation.recommendations.map((rec: any, index: number) => (
-          <div key={index} className="bg-gray-800 rounded-lg p-4">
-            <h4 className="text-lg font-semibold text-blue-400 mb-4">{rec.category}</h4>
-            
-            <div className="grid md:grid-cols-2 gap-4 mb-4">
-              <div>
-                <h5 className="text-sm font-medium text-green-400 mb-2">Strengths</h5>
-                <ul className="space-y-1">
+          <div key={index} className="glass-surface rounded-2xl p-8 card-hover mb-6">
+            <h4 className="text-xl font-semibold accent-text mb-6 flex items-center">
+              <span className="mr-3">📈</span>
+              {rec.category}
+            </h4>
+
+            <div className="grid md:grid-cols-2 gap-6 mb-6">
+              <div className="bg-green-50 rounded-xl p-6 border border-green-200">
+                <h5 className="text-lg font-medium text-green-700 mb-4 flex items-center">
+                  <span className="mr-2">✅</span>
+                  Strengths
+                </h5>
+                <ul className="space-y-2">
                   {rec.strengths.map((strength: string, idx: number) => (
-                    <li key={idx} className="text-sm text-gray-300">• {strength}</li>
+                    <li key={idx} className="text-sm text-gray-700">• {strength}</li>
                   ))}
                 </ul>
               </div>
-              
-              <div>
-                <h5 className="text-sm font-medium text-yellow-400 mb-2">Areas for Improvement</h5>
-                <ul className="space-y-1">
+
+              <div className="bg-orange-50 rounded-xl p-6 border border-orange-200">
+                <h5 className="text-lg font-medium text-orange-700 mb-4 flex items-center">
+                  <span className="mr-2">🎯</span>
+                  Areas for Improvement
+                </h5>
+                <ul className="space-y-2">
                   {rec.areasOfImprovement.map((area: string, idx: number) => (
-                    <li key={idx} className="text-sm text-gray-300">• {area}</li>
+                    <li key={idx} className="text-sm text-gray-700">• {area}</li>
                   ))}
                 </ul>
               </div>
             </div>
-            
-            <div className="mb-4">
-              <h5 className="text-sm font-medium text-blue-400 mb-2">Actionable Tips</h5>
-              <ul className="space-y-1">
+
+            <div className="mb-6">
+              <h5 className="text-lg font-medium electric-text mb-4 flex items-center">
+                <span className="mr-2">💡</span>
+                Actionable Tips
+              </h5>
+              <ul className="space-y-2">
                 {rec.actionableTips.map((tip: string, idx: number) => (
-                  <li key={idx} className="text-sm text-gray-300">💡 {tip}</li>
+                  <li key={idx} className="text-sm text-gray-700">• {tip}</li>
                 ))}
               </ul>
             </div>
-            
+
             {rec.resources.length > 0 && (
-              <div className="mb-4">
-                <h5 className="text-sm font-medium text-purple-400 mb-2">Recommended Resources</h5>
-                <ul className="space-y-1">
+              <div className="mb-6">
+                <h5 className="text-lg font-medium text-purple-600 mb-4 flex items-center">
+                  <span className="mr-2">📚</span>
+                  Recommended Resources
+                </h5>
+                <ul className="space-y-2">
                   {rec.resources.map((resource: string, idx: number) => (
-                    <li key={idx} className="text-sm text-gray-300">📚 {resource}</li>
+                    <li key={idx} className="text-sm text-gray-700">• {resource}</li>
                   ))}
                 </ul>
               </div>
             )}
-            
-            <div className="bg-gray-700 rounded p-3">
-              <p className="text-sm text-gray-200 italic">{rec.overallSummary}</p>
+
+            <div className="bg-gradient-to-r from-gray-50 to-purple-50 rounded-xl p-6 border border-gray-200">
+              <p className="text-sm text-gray-700 italic leading-relaxed">{rec.overallSummary}</p>
             </div>
           </div>
         ))}
       </div>
-      
+
       {recommendation.finalAdvice && (
-        <div className="mt-6 bg-blue-900/20 border border-blue-500/30 rounded-lg p-4">
-          <h4 className="text-lg font-semibold text-blue-400 mb-2">Final Advice</h4>
-          <p className="text-gray-200">{recommendation.finalAdvice}</p>
+        <div className="mt-8 glass-surface rounded-2xl p-8 card-hover">
+          <h4 className="text-2xl font-semibold accent-text mb-4 flex items-center">
+            <span className="mr-3">🎯</span>
+            Final Advice
+          </h4>
+          <p className="text-gray-700 leading-relaxed text-lg">{recommendation.finalAdvice}</p>
         </div>
       )}
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black overflow-hidden">
+      {/* Animated Background */}
+      <div className="fixed inset-0 opacity-12">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-400/12 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/12 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      </div>
+
       {/* Header */}
-      <div className="bg-gray-900 border-b border-gray-700 p-4">
+      <div className="relative z-10 px-6 py-4 border-b border-gray-800/50 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-3xl font-bold text-blue-400">Interview Reports</h1>
+          <h1 className="text-3xl font-bold accent-text">Interview Reports</h1>
           <p className="text-gray-400 mt-2">Generate and view detailed interview analysis reports</p>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto p-4">
+      <div className="relative z-10 max-w-6xl mx-auto p-4">
         {/* Report Generation Form */}
-        <div className="bg-gray-900 rounded-lg border border-gray-700 p-6 mb-6">
-          <h2 className="text-xl font-semibold text-blue-400 mb-4">Generate Report</h2>
+        <div className="glass-surface rounded-2xl p-8 mb-8">
+          <h2 className="text-2xl font-semibold accent-text mb-6">Generate Report</h2>
           
           <div className="grid md:grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
                 Session ID
               </label>
               <input
@@ -266,12 +458,12 @@ export default function ReportsPage() {
                 value={sessionId}
                 onChange={(e) => setSessionId(e.target.value)}
                 placeholder="Enter session ID..."
-                className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"
+                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 text-black placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
               />
             </div>
-            
+
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
                 Resume File Path
               </label>
               <input
@@ -279,55 +471,74 @@ export default function ReportsPage() {
                 value={resumeFilePath}
                 onChange={(e) => setResumeFilePath(e.target.value)}
                 placeholder="Enter resume file path..."
-                className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"
+                className="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 text-black placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
               />
             </div>
           </div>
           
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               Report Type
             </label>
             <select
               value={reportType}
               onChange={(e) => setReportType(e.target.value as 'scoring' | 'recommendation' | 'full')}
-              className="bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+              className="bg-white border border-gray-300 rounded-lg px-4 py-3 text-black focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
             >
               <option value="full">Full Report (Scoring + Recommendations)</option>
               <option value="scoring">Scoring Only</option>
               <option value="recommendation">Recommendations Only</option>
             </select>
           </div>
-          
-          <div className="flex items-center space-x-3">
+
+          <div className="flex items-center space-x-4">
             <button
               onClick={handleGenerateReport}
               disabled={loading || !sessionId.trim() || !resumeFilePath.trim()}
-              className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 px-6 py-2 rounded-lg text-white font-medium transition-colors"
+              className="btn-electric text-lg px-8 py-3 group disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Generating Report...' : 'Generate Report'}
+              <span className="flex items-center space-x-2">
+                {loading ? (
+                  <>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                    <span>Generating Report...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Generate Report</span>
+                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                  </>
+                )}
+              </span>
             </button>
 
             <button
               onClick={loadSampleReport}
               type="button"
-              className="bg-transparent border border-gray-600 hover:border-blue-500 px-4 py-2 rounded-lg text-white font-medium transition-colors"
+              className="btn-outline text-lg px-6 py-3 group"
             >
-              Load Sample Report
+              <span className="flex items-center space-x-2">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Load Sample Report</span>
+              </span>
             </button>
           </div>
         </div>
 
         {/* Error Display */}
         {error && (
-          <div className="bg-red-900 border border-red-700 rounded-lg p-4 mb-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs">!</span>
+          <div className="glass-surface rounded-2xl p-6 mb-8 border border-red-200">
+            <div className="flex items-center space-x-3">
+              <div className="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center">
+                <span className="text-white text-sm">!</span>
               </div>
               <div>
-                <div className="text-red-400 font-medium">Error</div>
-                <div className="text-red-300 text-sm">{error}</div>
+                <div className="text-red-700 font-semibold">Error</div>
+                <div className="text-red-600 text-sm">{error}</div>
               </div>
             </div>
           </div>
@@ -335,24 +546,24 @@ export default function ReportsPage() {
 
         {/* Loading Indicator */}
         {loading && (
-          <div className="bg-gray-900 rounded-lg border border-gray-700 p-8 text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto mb-4"></div>
-            <p className="text-gray-400">Generating report...</p>
+          <div className="glass-surface rounded-2xl p-12 text-center">
+            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-purple-500 mx-auto mb-6"></div>
+            <p className="text-gray-600 text-lg">Generating report...</p>
           </div>
         )}
 
         {/* Report Display */}
         {reportData && !loading && (
-          <div className="space-y-6">
+          <div className="space-y-8">
             {/* Report Header */}
-            <div className="bg-gray-900 rounded-lg border border-gray-700 p-4">
+            <div className="glass-surface rounded-2xl p-6">
               <div className="flex justify-between items-center">
                 <div>
-                  <h2 className="text-xl font-semibold text-white">Interview Report</h2>
-                  <p className="text-gray-400">Generated on {new Date(reportData.generatedAt).toLocaleString()}</p>
+                  <h2 className="text-2xl font-semibold accent-text">Interview Report</h2>
+                  <p className="text-gray-600">Generated on {new Date(reportData.generatedAt).toLocaleString()}</p>
                 </div>
-                <span className="px-3 py-1 bg-blue-600 rounded-full text-sm font-medium text-white">
-                  {reportData.type.toUpperCase()}
+                <span className="px-4 py-2 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full text-sm font-medium text-white shadow-lg">
+                  {reportData.type.toUpperCase()} REPORT
                 </span>
               </div>
             </div>
